@@ -1,0 +1,39 @@
+[1] "Model summary:"
+Generalized linear mixed model fit by maximum likelihood (Adaptive Gauss-Hermite Quadrature, nAGQ = 25) ['glmerMod']
+ Family: binomial  ( logit )
+Formula: drive ~ 1 + (1 | group)
+   Data: dataframe
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   2945.7    2957.0   -1470.8    2941.7      2120 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-1.0028 -1.0028  0.9972  0.9972  0.9972 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ group  (Intercept) 0        0       
+Number of obs: 2122, groups:  group, 19
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept) 0.005655   0.043417    0.13    0.896
+optimizer (Nelder_Mead) convergence code: 0 (OK)
+boundary (singular) fit: see help('isSingular')
+
+
+
+Calculate expected value:
+ 1        prob     SE  df asymp.LCL asymp.UCL
+ overall 0.501 0.0109 Inf      0.48     0.523
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+
+Compare the experiment to a null expectation value.
+ 1        emmean     SE  df z.ratio p.value
+ overall 0.00566 0.0434 Inf   0.130  0.8964
+
+Results are given on the logit (not the response) scale. 
