@@ -1,0 +1,98 @@
+[1] "Model summary:"
+Generalized linear mixed model fit by maximum likelihood (Adaptive Gauss-Hermite Quadrature, nAGQ = 25) ['glmerMod']
+ Family: binomial  ( logit )
+Formula: drive ~ Experiment + (1 | group)
+   Data: dataframe
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   2311.9    2334.8   -1152.0    2303.9      2254 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-2.4621  0.4062  0.4062  0.7087  0.7087 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ group  (Intercept) 0        0       
+Number of obs: 2258, groups:  group, 136
+
+Fixed effects:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             1.8020     0.0848   21.25   <2e-16 ***
+ExperimentWDY_R_EtoA   -0.1215     0.2639   -0.46    0.645    
+ExperimentWDY_RG_EtoA  -1.1134     0.1082  -10.29   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) EWDY_R_
+ExpWDY_R_EA -0.321        
+ExWDY_RG_EA -0.783  0.252 
+optimizer (Nelder_Mead) convergence code: 0 (OK)
+boundary (singular) fit: see help('isSingular')
+
+
+
+Joint test to see if there's any difference between any pairs of experiments.
+ model term df1 df2 F.ratio   Chisq p.value
+ Experiment   2 Inf  55.323 110.646 <0.0001
+
+
+
+Calculate expected value for each experiment:
+ Experiment   prob     SE  df asymp.LCL asymp.UCL
+ WDY_G_EtoA  0.858 0.0103 Inf     0.837     0.877
+ WDY_R_EtoA  0.843 0.0331 Inf     0.767     0.898
+ WDY_RG_EtoA 0.666 0.0150 Inf     0.636     0.694
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+
+Compare expected values for each experiment to one another as odds ratios.
+$emmeans
+ Experiment   prob     SE  df asymp.LCL asymp.UCL
+ WDY_G_EtoA  0.858 0.0103 Inf     0.837     0.877
+ WDY_R_EtoA  0.843 0.0331 Inf     0.767     0.898
+ WDY_RG_EtoA 0.666 0.0150 Inf     0.636     0.694
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+$contrasts
+ contrast                 odds.ratio    SE  df null z.ratio p.value
+ WDY_G_EtoA / WDY_R_EtoA        1.13 0.298 Inf    1   0.460  0.8898
+ WDY_G_EtoA / WDY_RG_EtoA       3.04 0.330 Inf    1  10.286 <0.0001
+ WDY_R_EtoA / WDY_RG_EtoA       2.70 0.698 Inf    1   3.833  0.0004
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Tests are performed on the log odds ratio scale 
+
+
+
+Show differences as a difference in proportions
+$emmeans
+ Experiment   prob     SE  df asymp.LCL asymp.UCL
+ WDY_G_EtoA  0.858 0.0103 Inf     0.838     0.879
+ WDY_R_EtoA  0.843 0.0331 Inf     0.778     0.908
+ WDY_RG_EtoA 0.666 0.0150 Inf     0.636     0.695
+
+Confidence level used: 0.95 
+
+$contrasts
+ contrast                 estimate     SE  df z.ratio p.value
+ WDY_G_EtoA - WDY_R_EtoA    0.0154 0.0346 Inf   0.445  0.8966
+ WDY_G_EtoA - WDY_RG_EtoA   0.1927 0.0182 Inf  10.603 <0.0001
+ WDY_R_EtoA - WDY_RG_EtoA   0.1773 0.0363 Inf   4.884 <0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+
+
+Compare each experiment to a null expectation value.
+ Experiment  emmean     SE  df z.ratio p.value
+ WDY_G_EtoA   1.802 0.0848 Inf  21.250 <0.0001
+ WDY_R_EtoA   1.681 0.2500 Inf   6.726 <0.0001
+ WDY_RG_EtoA  0.689 0.0673 Inf  10.237 <0.0001
+
+Results are given on the logit (not the response) scale. 

@@ -1,0 +1,95 @@
+[1] "Model summary:"
+Generalized linear mixed model fit by maximum likelihood (Adaptive Gauss-Hermite Quadrature, nAGQ = 25) ['glmerMod']
+ Family: binomial  ( logit )
+Formula: drive ~ Experiment + (1 | group)
+   Data: dataframe
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   2064.0    2086.7   -1028.0    2056.0      2156 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.8804  0.2705  0.3412  0.5954  0.8866 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ group  (Intercept) 0.3973   0.6304  
+Number of obs: 2160, groups:  group, 103
+
+Fixed effects:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            1.99211    0.17473  11.401  < 2e-16 ***
+Experimentsp5_R_EtoA   0.08067    0.25500   0.316    0.752    
+Experimentsp5_RG_EtoA -1.14831    0.21743  -5.281 1.28e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) E5_R_E
+Exprm5_R_EA -0.656       
+Expr5_RG_EA -0.780  0.527
+
+
+Joint test to see if there's any difference between any pairs of experiments.
+ model term df1 df2 F.ratio  Chisq p.value
+ Experiment   2 Inf  20.582 41.164 <0.0001
+
+
+
+Calculate expected value for each experiment:
+ Experiment   prob     SE  df asymp.LCL asymp.UCL
+ sp5_G_EtoA  0.880 0.0185 Inf     0.839     0.912
+ sp5_R_EtoA  0.888 0.0191 Inf     0.845     0.921
+ sp5_RG_EtoA 0.699 0.0286 Inf     0.640     0.752
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+
+Compare expected values for each experiment to one another as odds ratios.
+$emmeans
+ Experiment   prob     SE  df asymp.LCL asymp.UCL
+ sp5_G_EtoA  0.880 0.0185 Inf     0.839     0.912
+ sp5_R_EtoA  0.888 0.0191 Inf     0.845     0.921
+ sp5_RG_EtoA 0.699 0.0286 Inf     0.640     0.752
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+$contrasts
+ contrast                 odds.ratio    SE  df null z.ratio p.value
+ sp5_G_EtoA / sp5_R_EtoA       0.922 0.235 Inf    1  -0.316  0.9463
+ sp5_G_EtoA / sp5_RG_EtoA      3.153 0.686 Inf    1   5.281 <0.0001
+ sp5_R_EtoA / sp5_RG_EtoA      3.418 0.794 Inf    1   5.293 <0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Tests are performed on the log odds ratio scale 
+
+
+
+Show differences as a difference in proportions
+$emmeans
+ Experiment   prob     SE  df asymp.LCL asymp.UCL
+ sp5_G_EtoA  0.880 0.0185 Inf     0.844     0.916
+ sp5_R_EtoA  0.888 0.0191 Inf     0.851     0.926
+ sp5_RG_EtoA 0.699 0.0286 Inf     0.643     0.755
+
+Confidence level used: 0.95 
+
+$contrasts
+ contrast                 estimate     SE  df z.ratio p.value
+ sp5_G_EtoA - sp5_R_EtoA  -0.00826 0.0261 Inf  -0.317  0.9461
+ sp5_G_EtoA - sp5_RG_EtoA  0.18070 0.0335 Inf   5.399 <0.0001
+ sp5_R_EtoA - sp5_RG_EtoA  0.18896 0.0339 Inf   5.573 <0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+
+
+Compare each experiment to a null expectation value.
+ Experiment  emmean    SE  df z.ratio p.value
+ sp5_G_EtoA   1.992 0.175 Inf  11.401 <0.0001
+ sp5_R_EtoA   2.073 0.192 Inf  10.768 <0.0001
+ sp5_RG_EtoA  0.844 0.136 Inf   6.200 <0.0001
+
+Results are given on the logit (not the response) scale. 
